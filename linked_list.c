@@ -25,6 +25,16 @@ void print_int(int64_t value) {
     fflush(NULL);
 }
 
+void m(Node* node, void (*func)(int64_t)) {
+    if (node == NULL) {
+        return;
+    }
+
+    func(node->value);
+
+    m(node->next, func);
+}
+
 int main() {
     int64_t values[] = {4, 8, 15, 16, 23, 42};
     size_t len = sizeof(values) / sizeof(values[0]);
@@ -34,6 +44,9 @@ int main() {
     for (size_t i = len; i > 0; i--) {
         head = add_element(values[i - 1], head);
     }
+
+    m(head, print_int);
+    puts("");
     
     return 0;
 }
