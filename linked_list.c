@@ -39,6 +39,18 @@ int64_t p(int64_t value) {
     return value & 1;
 }
 
+Node* f(Node* node, Node* result, int64_t (*predicate)(int64_t)) {
+    if (node == NULL) {
+        return result;
+    }
+
+    if (predicate(node->value) != 0) {
+        result = add_element(node->value, result);
+    }
+
+    return f(node->next, result, predicate);
+}
+
 int main() {
     int64_t values[] = {4, 8, 15, 16, 23, 42};
     size_t len = sizeof(values) / sizeof(values[0]);
@@ -50,6 +62,10 @@ int main() {
     }
 
     m(head, print_int);
+    puts("");
+
+    Node* filtered = f(head, NULL, p);
+    m(filtered, print_int);
     puts("");
     
     return 0;
