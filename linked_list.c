@@ -1,5 +1,6 @@
 #include <stdlib.h>
-#include <stdint.h>
+#include <inttypes.h>
+#include <stdio.h>
 
 typedef struct Node {
     int64_t value;
@@ -17,6 +18,11 @@ Node* add_element(int64_t value, Node* next) {
     new_node->next = next;
 
     return new_node;
+}
+
+void print_int(int64_t value) {
+    printf("%" PRId64 " ", value);
+    fflush(NULL);
 }
 
 int main() {
