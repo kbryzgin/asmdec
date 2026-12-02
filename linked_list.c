@@ -51,6 +51,14 @@ Node* f(Node* node, Node* result, int64_t (*predicate)(int64_t)) {
     return f(node->next, result, predicate);
 }
 
+void free_list(Node* node) {
+    while (node != NULL) {
+        Node* next = node->next;
+        free(node);
+        node = next;
+    }
+}
+
 int main() {
     int64_t values[] = {4, 8, 15, 16, 23, 42};
     size_t len = sizeof(values) / sizeof(values[0]);
@@ -67,6 +75,9 @@ int main() {
     Node* filtered = f(head, NULL, p);
     m(filtered, print_int);
     puts("");
+
+    free_list(head);
+    free_list(filtered);
     
     return 0;
 }
