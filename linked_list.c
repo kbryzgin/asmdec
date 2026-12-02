@@ -35,6 +35,10 @@ void m(Node* node, void (*func)(int64_t)) {
     m(node->next, func);
 }
 
+int64_t p(int64_t value) {
+    return value & 1;
+}
+
 int main() {
     int64_t values[] = {4, 8, 15, 16, 23, 42};
     size_t len = sizeof(values) / sizeof(values[0]);
