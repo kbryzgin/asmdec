@@ -18,3 +18,16 @@ Node* add_element(int64_t value, Node* next) {
 
     return new_node;
 }
+
+int main() {
+    int64_t values[] = {4, 8, 15, 16, 23, 42};
+    size_t len = sizeof(values) / sizeof(values[0]);
+
+    Node* head = NULL;
+
+    for (size_t i = len; i > 0; i--) {
+        head = add_element(values[i - 1], head);
+    }
+    
+    return 0;
+}
